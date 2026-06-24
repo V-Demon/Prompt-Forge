@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "version": "2.0",
+    "description": "Techniques avancées de Prompt Engineering",
+    "author": "INGEN Systems / DSI"
+  },
+  "techniques": [
+    {
+      "id": "zero_shot",
+      "label": "Zero-Shot",
+      "category": "reasoning",
+      "description": "Aucun exemple fourni. Le modèle résout par généralisation.",
+      "prefix": "",
+      "suffix": "",
+      "tags": ["basique", "direct"]
+    },
+    {
+      "id": "few_shot",
+      "label": "Few-Shot",
+      "category": "reasoning",
+      "description": "Quelques exemples (input→output) pour guider le modèle.",
+      "prefix": "Voici des exemples :\n",
+      "suffix": "\nMaintenant, applique le même raisonnement à :",
+      "tags": ["exemples", "pattern"]
+    },
+    {
+      "id": "chain_of_thought",
+      "label": "Chain-of-Thought (CoT)",
+      "category": "reasoning",
+      "description": "Le modèle raisonne étape par étape avant de conclure.",
+      "prefix": "Réfléchis étape par étape :\n",
+      "suffix": "\nMontrez chaque étape de votre raisonnement.",
+      "tags": ["raisonnement", "étapes", "CoT"]
+    },
+    {
+      "id": "tree_of_thought",
+      "label": "Tree-of-Thought (ToT)",
+      "category": "reasoning",
+      "description": "Explore plusieurs branches de raisonnement, évalue, converge.",
+      "prefix": "Explore plusieurs approches possibles, évalue chacune, puis sélectionne la meilleure :\n",
+      "suffix": "\nBranches → Évaluation → Conclusion.",
+      "tags": ["arbre", "exploration", "ToT"]
+    },
+    {
+      "id": "self_consistency",
+      "label": "Self-Consistency",
+      "category": "reasoning",
+      "description": "Génère plusieurs raisonnements indépendants, vote pour le consensus.",
+      "prefix": "Génère 3 raisonnements indépendants, puis synthétise la réponse majoritaire :\n",
+      "suffix": "",
+      "tags": ["vote", "consensus", "robustesse"]
+    },
+    {
+      "id": "role_play",
+      "label": "Role Prompting",
+      "category": "persona",
+      "description": "Assigne un rôle/persona expert au modèle.",
+      "prefix": "Tu es un expert en {domaine}. En tant que tel, ",
+      "suffix": "",
+      "tags": ["rôle", "expert", "persona"]
+    },
+    {
+      "id": "react",
+      "label": "ReAct (Reason+Act)",
+      "category": "agent",
+      "description": "Alterne Pensée / Action / Observation pour résoudre des tâches complexes.",
+      "prefix": "Utilise le format :\nPensée: [ton raisonnement]\nAction: [l'action à effectuer]\nObservation: [résultat]\n...\nRéponse finale: [conclusion]\n\nTâche : ",
+      "suffix": "",
+      "tags": ["agent", "action", "observation"]
+    },
+    {
+      "id": "maieutic",
+      "label": "Maïeutique (Socratique)",
+      "category": "reasoning",
+      "description": "Questionne progressivement pour extraire la vérité par déduction.",
+      "prefix": "Utilise la méthode socratique : pose des questions progressives pour guider vers la solution.\n",
+      "suffix": "",
+      "tags": ["socratique", "questions", "déduction"]
+    },
+    {
+      "id": "structured_output",
+      "label": "Structured Output",
+      "category": "formatting",
+      "description": "Force un format de sortie précis (JSON, XML, Markdown, tableau).",
+      "prefix": "Réponds UNIQUEMENT dans le format suivant, sans aucun texte en dehors :\n",
+      "suffix": "\nFormat attendu : {format}",
+      "tags": ["format", "JSON", "structure"]
+    },
+    {
+      "id": "contrastive",
+      "label": "Contrastive Prompting",
+      "category": "reasoning",
+      "description": "Montre ce qu'il NE FAUT PAS faire en plus de ce qu'il faut faire.",
+      "prefix": "❌ À éviter :\n{contre_exemples}\n\n✅ À faire :\n",
+      "suffix": "",
+      "tags": ["contraste", "négatif", "positif"]
+    },
+    {
+      "id": "metacognitive",
+      "label": "Métacognitif",
+      "category": "reasoning",
+      "description": "Le modèle évalue sa propre confiance et incertitude.",
+      "prefix": "Après ta réponse, évalue ton niveau de confiance (0-100%) et identifie tes incertitudes.\n",
+      "suffix": "\n[Confiance : X% | Incertitudes : ...]",
+      "tags": ["confiance", "incertitude", "auto-évaluation"]
+    },
+    {
+      "id": "persona_switch",
+      "label": "Persona Switch",
+      "category": "persona",
+      "description": "Simule plusieurs experts avec des perspectives différentes.",
+      "prefix": "Analyse depuis 3 perspectives d'experts différents :\n1. [Expert A] :\n2. [Expert B] :\n3. [Expert C] :\nSynthèse :\n\nSujet : ",
+      "suffix": "",
+      "tags": ["multi-persona", "perspectives", "débat"]
+    }
+  ]
+}

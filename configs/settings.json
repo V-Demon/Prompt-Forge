@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "version": "2.0",
+    "app_name": "PromptForge",
+    "author": "INGEN Systems / DSI",
+    "tagline": "Ultra-Powerful Prompt Engineering Studio"
+  },
+  "ui": {
+    "theme": "phosphor",
+    "font_mono": "Courier New",
+    "font_ui": "Courier New",
+    "font_size_base": 11,
+    "font_size_title": 14,
+    "window_width": 1400,
+    "window_height": 900,
+    "colors": {
+      "bg_dark": "#0a0f0a",
+      "bg_panel": "#0d1a0d",
+      "bg_input": "#111b11",
+      "bg_hover": "#1a2e1a",
+      "accent_primary": "#00ff41",
+      "accent_secondary": "#39ff14",
+      "accent_dim": "#004d14",
+      "accent_warn": "#ff9900",
+      "accent_error": "#ff3333",
+      "accent_info": "#00ccff",
+      "text_primary": "#00ff41",
+      "text_secondary": "#00aa2a",
+      "text_muted": "#005519",
+      "text_header": "#39ff14",
+      "border_color": "#003d10",
+      "scrollbar_bg": "#0d1a0d",
+      "scrollbar_fg": "#00aa2a",
+      "selection_bg": "#004d14",
+      "tag_bg": "#001a08",
+      "tag_fg": "#00ff41"
+    }
+  },
+  "history": {
+    "max_entries": 100,
+    "autosave": true,
+    "file": "history.json"
+  },
+  "export": {
+    "default_format": "txt",
+    "formats": ["txt", "json", "md", "xml"],
+    "export_dir": "exports/"
+  },
+  "keyboard_shortcuts": {
+    "generate": "Ctrl+Return",
+    "copy": "Ctrl+Shift+C",
+    "clear": "Ctrl+L",
+    "save": "Ctrl+S",
+    "export": "Ctrl+E",
+    "new": "Ctrl+N",
+    "history": "Ctrl+H"
+  },
+  "features": {
+    "token_counter": true,
+    "prompt_score": true,
+    "live_preview": true,
+    "auto_variables": true,
+    "history_search": true,
+    "favorites": true,
+    "snippet_library": true
+  }
+}

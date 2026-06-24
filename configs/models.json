@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "version": "2.0",
+    "description": "Profils de modèles LLM et paramètres optimaux",
+    "author": "INGEN Systems / DSI"
+  },
+  "models": [
+    {
+      "id": "claude_sonnet",
+      "label": "Claude Sonnet 4.6",
+      "provider": "Anthropic",
+      "context_window": 200000,
+      "strengths": ["raisonnement", "code", "analyse", "sécurité"],
+      "optimal_params": {"temperature": 0.7, "max_tokens": 4096},
+      "prompt_style": "xml_tags",
+      "special_notes": "Privilégier les balises XML pour structurer le contexte. Supporte les documents longs."
+    },
+    {
+      "id": "gpt4o",
+      "label": "GPT-4o",
+      "provider": "OpenAI",
+      "context_window": 128000,
+      "strengths": ["multimodal", "code", "instruction-following"],
+      "optimal_params": {"temperature": 0.8, "max_tokens": 4096},
+      "prompt_style": "markdown",
+      "special_notes": "Excellent pour le suivi d'instructions structurées en Markdown."
+    },
+    {
+      "id": "qwen_coder",
+      "label": "Qwen2.5-Coder 32B",
+      "provider": "Alibaba (local)",
+      "context_window": 128000,
+      "strengths": ["code", "génération", "analyse statique"],
+      "optimal_params": {"temperature": 0.3, "max_tokens": 8192},
+      "prompt_style": "direct",
+      "special_notes": "Température basse pour le code. Idéal pour génération et refactoring."
+    },
+    {
+      "id": "llama3_instruct",
+      "label": "Llama 3.1 70B Instruct",
+      "provider": "Meta (local/HF)",
+      "context_window": 128000,
+      "strengths": ["général", "multilingual", "instruction"],
+      "optimal_params": {"temperature": 0.6, "max_tokens": 4096},
+      "prompt_style": "alpaca",
+      "special_notes": "Utiliser le format [INST]...[/INST] pour les versions instruct."
+    },
+    {
+      "id": "mistral_large",
+      "label": "Mistral Large 2",
+      "provider": "Mistral AI",
+      "context_window": 128000,
+      "strengths": ["raisonnement", "français", "fonction calling"],
+      "optimal_params": {"temperature": 0.7, "max_tokens": 4096},
+      "prompt_style": "chatml",
+      "special_notes": "Excellente maîtrise du français. Supporte le function calling natif."
+    },
+    {
+      "id": "gemini_pro",
+      "label": "Gemini 2.0 Flash",
+      "provider": "Google",
+      "context_window": 1000000,
+      "strengths": ["contexte ultra-long", "multimodal", "vitesse"],
+      "optimal_params": {"temperature": 0.8, "max_tokens": 8192},
+      "prompt_style": "markdown",
+      "special_notes": "Contexte d'1M tokens. Idéal pour analyse de gros codebases."
+    }
+  ],
+  "prompt_styles": {
+    "xml_tags": "Structure avec <context>, <instructions>, <examples>, <output_format>",
+    "markdown": "Structure avec ## Headers, **gras**, listes à puces",
+    "direct": "Instructions directes sans formatage spécial",
+    "alpaca": "### Instruction:\n...\n### Input:\n...\n### Response:",
+    "chatml": "<|im_start|>system\n...<|im_end|>\n<|im_start|>user\n...<|im_end|>"
+  }
+}

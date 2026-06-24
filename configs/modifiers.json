@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "version": "2.0",
+    "description": "Modificateurs de prompt : ton, format, contraintes, audience",
+    "author": "INGEN Systems / DSI"
+  },
+  "tones": [
+    {"id": "expert", "label": "Expert / Technique", "modifier": "Réponds de manière technique et précise, en supposant un lecteur expert."},
+    {"id": "pedagogic", "label": "Pédagogique", "modifier": "Explique de manière pédagogique, avec des analogies et des exemples concrets."},
+    {"id": "concise", "label": "Concis / Executive", "modifier": "Sois extrêmement concis. Chaque mot doit avoir sa place. Bullet points si nécessaire."},
+    {"id": "creative", "label": "Créatif / Narratif", "modifier": "Adopte un style créatif et immersif, en favorisant la narration et l'image."},
+    {"id": "formal", "label": "Formel / Académique", "modifier": "Utilise un registre formel et académique avec références si applicable."},
+    {"id": "socratic", "label": "Socratique", "modifier": "Guide par des questions progressives plutôt que des réponses directes."},
+    {"id": "cyberpunk", "label": "Cyberpunk / INGEN Style", "modifier": "Adopte une voix cyberpunk, technique et sombre. Vocabulaire du futur dystopique."}
+  ],
+  "output_formats": [
+    {"id": "prose", "label": "Prose libre", "template": ""},
+    {"id": "bullet", "label": "Bullet Points", "template": "Structure ta réponse en bullet points hiérarchiques."},
+    {"id": "numbered", "label": "Liste numérotée", "template": "Structure ta réponse sous forme de liste numérotée."},
+    {"id": "json", "label": "JSON", "template": "Réponds UNIQUEMENT en JSON valide, sans markdown ni texte autour."},
+    {"id": "xml", "label": "XML structuré", "template": "Structure ta réponse en XML bien formé."},
+    {"id": "markdown_doc", "label": "Document Markdown", "template": "Structure ta réponse comme un document Markdown complet avec titres, sections et code blocks."},
+    {"id": "table", "label": "Tableau", "template": "Présente les informations sous forme de tableau Markdown."},
+    {"id": "code_only", "label": "Code seul", "template": "Réponds UNIQUEMENT avec du code, sans explication. Commentaires inline seulement."},
+    {"id": "report", "label": "Rapport structuré", "template": "Structure ta réponse comme un rapport professionnel : Résumé → Analyse → Recommandations → Conclusion."}
+  ],
+  "constraints": [
+    {"id": "no_hallucinate", "label": "Anti-Hallucination", "text": "Si tu n'es pas certain d'une information, dis-le explicitement. N'invente jamais de faits."},
+    {"id": "cite_sources", "label": "Citer les sources", "text": "Indique tes sources ou bases de raisonnement pour chaque affirmation importante."},
+    {"id": "max_length", "label": "Longueur max", "text": "Limite ta réponse à {max_words} mots maximum."},
+    {"id": "language_fr", "label": "Forcer le Français", "text": "Réponds EXCLUSIVEMENT en français, même si la question est en anglais."},
+    {"id": "language_en", "label": "Forcer l'Anglais", "text": "Respond EXCLUSIVELY in English, regardless of the question language."},
+    {"id": "no_preamble", "label": "Sans préambule", "text": "Va directement au point. Pas d'introduction ni de formule de politesse."},
+    {"id": "verify_logic", "label": "Vérification logique", "text": "Avant de conclure, vérifie la cohérence logique de ton raisonnement."},
+    {"id": "safety_check", "label": "Vérification éthique", "text": "Si la tâche comporte des implications éthiques, signale-les explicitement avant de répondre."}
+  ],
+  "audiences": [
+    {"id": "developer", "label": "Développeur"},
+    {"id": "manager", "label": "Manager / Décideur"},
+    {"id": "scientist", "label": "Chercheur / Scientifique"},
+    {"id": "clinician", "label": "Clinicien / Médecin"},
+    {"id": "student", "label": "Étudiant / Débutant"},
+    {"id": "general", "label": "Grand public"},
+    {"id": "llm", "label": "Autre LLM (pipeline AI)"}
+  ]
+}

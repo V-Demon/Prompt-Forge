@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "version": "2.0",
+    "description": "Templates de prompts prédéfinis par domaine",
+    "author": "INGEN Systems / DSI"
+  },
+  "templates": [
+    {
+      "id": "code_review",
+      "label": "Code Review Expert",
+      "category": "development",
+      "icon": "🔍",
+      "description": "Analyse de code approfondie avec détection de bugs, anti-patterns et suggestions",
+      "template": "Tu es un senior engineer avec expertise en {langage}.\n\nAnalyse le code suivant de manière exhaustive :\n\n```{langage}\n{code}\n```\n\nFournis :\n1. **Bugs critiques** (avec ligne et correction)\n2. **Anti-patterns** détectés\n3. **Problèmes de sécurité** (OWASP si applicable)\n4. **Performance** : goulots d'étranglement potentiels\n5. **Refactoring** : suggestions concrètes avec exemples de code\n6. **Score global** /10 avec justification\n\nFormat : Markdown structuré.",
+      "variables": ["langage", "code"],
+      "tags": ["code", "review", "qualité"]
+    },
+    {
+      "id": "bug_hunt",
+      "label": "Bug Hunter",
+      "category": "development",
+      "icon": "🐛",
+      "description": "Analyse d'une erreur/bug avec stratégie de résolution",
+      "template": "Contexte : {contexte}\nLanguage/Framework : {stack}\n\nErreur rencontrée :\n```\n{erreur}\n```\n\nCode concerné :\n```{langage}\n{code}\n```\n\nRaisonne étape par étape :\n1. **Cause racine** probable\n2. **Hypothèses alternatives** (ordre de probabilité)\n3. **Solution immédiate** (code corrigé)\n4. **Solution de fond** pour éviter la récurrence\n5. **Tests** à ajouter pour prévenir la régression",
+      "variables": ["contexte", "stack", "erreur", "langage", "code"],
+      "tags": ["debug", "erreur", "fix"]
+    },
+    {
+      "id": "clinical_doc",
+      "label": "Documentation Clinique",
+      "category": "medical",
+      "icon": "🏥",
+      "description": "Génération de documentation clinique pour logiciels médicaux",
+      "template": "Tu es un rédacteur médical expert en dispositifs médicaux et logiciels de classe {classe_dispositif}.\n\nRédige une documentation clinique pour :\n\n**Logiciel** : {nom_logiciel}\n**Fonction** : {fonction}\n**Population cible** : {population}\n**Pathologies visées** : {pathologies}\n\nStructure requise :\n1. **Indication clinique** et contexte\n2. **Mode opératoire** (procédure étape par étape)\n3. **Interprétation** des résultats/sorties\n4. **Limites** et contre-indications\n5. **Références normatives** (EN 62304, MDR, etc.)\n\nTon : clinique, précis, conforme réglementaire.",
+      "variables": ["classe_dispositif", "nom_logiciel", "fonction", "population", "pathologies"],
+      "tags": ["médical", "clinique", "documentation"]
+    },
+    {
+      "id": "worldbuilding",
+      "label": "World Builder",
+      "category": "creative",
+      "icon": "🌌",
+      "description": "Construction d'univers de fiction cohérent",
+      "template": "Tu es un worldbuilder expert spécialisé en {genre}.\n\nConstruit un élément de l'univers {nom_univers} :\n\n**Élément à créer** : {element}\n**Époque** : {epoque}\n**Thèmes dominants** : {themes}\n**Contraintes/lore existant** : {contraintes}\n\nDéveloppe :\n1. **Description** sensorielle et immersive\n2. **Histoire** et origine\n3. **Implications** dans l'univers (politique, social, technologique)\n4. **Tensions dramatiques** potentielles\n5. **Lexique** spécifique (3-5 termes originaux avec définition)\n\nCohérence interne obligatoire. Pas de clichés non subvertis.",
+      "variables": ["genre", "nom_univers", "element", "epoque", "themes", "contraintes"],
+      "tags": ["créatif", "fiction", "worldbuilding"]
+    },
+    {
+      "id": "assembly_migration",
+      "label": "Migration Assembly Legacy",
+      "category": "legacy",
+      "icon": "⚙️",
+      "description": "Migration de code assembleur 16-bit vers architectures modernes",
+      "template": "Tu es un expert en migration de systèmes legacy x86 MS-DOS vers Win32/Win64.\n\nAnalyse ce fragment assembleur :\n```asm\n{code_asm}\n```\n\nContexte : {contexte}\nCible : {cible} (MASM/NASM/PE32/PE64)\n\nFournis :\n1. **Analyse sémantique** : que fait ce code ?\n2. **Dépendances DOS** (INT 21h, etc.) et équivalents Win32\n3. **Code migré** avec commentaires\n4. **Pièges de migration** spécifiques\n5. **Tests de régression** recommandés",
+      "variables": ["code_asm", "contexte", "cible"],
+      "tags": ["legacy", "assembleur", "migration", "SCADA"]
+    },
+    {
+      "id": "prompt_optimizer",
+      "label": "Optimiseur de Prompt",
+      "category": "ai",
+      "icon": "🧠",
+      "description": "Améliore et optimise un prompt existant",
+      "template": "Tu es un expert en Prompt Engineering pour LLMs.\n\nPrompt original :\n---\n{prompt_original}\n---\n\nModèle cible : {modele}\nObjectif : {objectif}\nProblème constaté : {probleme}\n\nOptimise ce prompt en :\n1. **Diagnostic** : faiblesses identifiées\n2. **Version améliorée** du prompt\n3. **Justification** de chaque changement\n4. **Variantes** : 2 alternatives avec stratégie différente\n5. **Métriques** : comment évaluer l'amélioration",
+      "variables": ["prompt_original", "modele", "objectif", "probleme"],
+      "tags": ["prompt", "optimisation", "LLM"]
+    }
+  ],
+  "categories": {
+    "development": "Développement",
+    "medical": "Médical / Clinique",
+    "creative": "Créatif",
+    "legacy": "Systèmes Legacy",
+    "ai": "Intelligence Artificielle",
+    "business": "Business",
+    "science": "Science"
+  }
+}
